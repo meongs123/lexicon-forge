@@ -1,0 +1,344 @@
+/* LEXICON FORGE — style-polish.css (Tahap 3.1).
+   Polish visual per gambar konsep user (01 cover → 02 relic → 03 boss → 04
+   victory). Semua aturan di sini MENAMBAH / MENIMPA style.css — file dasar
+   tidak disentuh. 100% offline, tanpa asset eksternal. */
+
+/* ---- LANGKAH 01: meja alkemis (konsep 01) ---- */
+/* V1: hilangkan scrollbar di 1280x720 — play screen tidak lagi min-height 100vh. */
+#app { padding: 14px 20px 12px; }
+#screen-play { min-height: calc(100vh - 40px); justify-content: space-evenly; gap: 10px; }
+.book-stage { padding: 18px 10px 14px; margin-bottom: 10px; min-height: 208px; display: flex; align-items: center; }
+.book-stage .rune-ring { width: 290px; height: 290px; }
+#rack { margin-bottom: 10px; }
+.actions { margin-bottom: 6px; }
+#toast { margin: 2px 0; }
+
+/* HUD jadi pil-pil emas terpisah seperti konsep 01. */
+#hud { background: transparent; border: none; outline: none; box-shadow: none;
+  padding: 6px 4px; gap: 6px; justify-content: center; flex-wrap: nowrap; }
+#hud span { font-size: 18px; padding: 4px 12px; white-space: nowrap; }
+#hud span { background: linear-gradient(180deg, #3a2c14, #241a0e);
+  border: 2px solid #8a6d2f; border-radius: 20px; padding: 4px 14px;
+  box-shadow: inset 0 1px 0 rgba(245,201,94,.3), 0 2px 6px rgba(0,0,0,.5); }
+#hud-theme { background: linear-gradient(180deg, #5e1f08, #3a1204); border-color: #ff8c42; }
+
+/* Buku grimoire terbuka: halaman lebih sempit supaya props muat di sisi. */
+#word-book { max-width: 720px; margin: 0 auto; }
+.tile { width: 74px; min-height: 74px; }
+.tile-letter { font-size: 28px; }
+
+/* Properti meja: lilin, botol ramuan, gulungan, kuali kristal, grimoire tertutup. */
+.table-props { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; display: flex; align-items: flex-end; gap: 12px; pointer-events: none; }
+.table-props.left { left: 16px; }
+.table-props.right { right: 16px; }
+.prop-candle { position: relative; width: 16px; height: 64px; border-radius: 4px 4px 2px 2px; background: linear-gradient(90deg, #8a7a5a, #f5e9c8 45%, #cbb98a); box-shadow: 0 4px 8px rgba(0,0,0,.6); }
+.prop-candle.tall { height: 92px; }
+.prop-candle::before { content: ""; position: absolute; left: 50%; bottom: 100%;
+  width: 14px; height: 22px; border-radius: 50% 50% 50% 50%/60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff6c9, #ffb300 55%, #ff6a00 80%, transparent);
+  animation: flick 1.1s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.prop-candle::after { content: ""; position: absolute; left: 50%; top: -32px;
+  width: 46px; height: 46px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,180,80,.5), transparent 70%); }
+@keyframes flick { from { transform: translateX(-50%) scaleY(1) scaleX(1); }
+  to { transform: translateX(-50%) scaleY(1.15) scaleX(.92); } }
+.prop-bottle { position: relative; width: 30px; height: 52px; border-radius: 12px 12px 10px 10px; border: 2px solid rgba(232,182,76,.6); background: linear-gradient(180deg, rgba(255,255,255,.28), transparent 30%), linear-gradient(180deg, #ff5a3c, #7a0f08 70%); box-shadow: 0 4px 8px rgba(0,0,0,.6), inset 0 0 12px rgba(0,0,0,.4); }
+.prop-bottle::before { content: ""; position: absolute; left: 50%; top: -12px;
+  width: 10px; height: 12px; transform: translateX(-50%);
+  background: linear-gradient(180deg, #a8814f, #6b4a26); border-radius: 2px; }
+.prop-bottle.green { background: linear-gradient(180deg, rgba(255,255,255,.28), transparent 30%),
+    linear-gradient(180deg, #7ddc6a, #14532a 70%); }
+.prop-scroll { width: 84px; height: 26px; border-radius: 13px; background: repeating-linear-gradient(0deg, rgba(120,90,40,.25) 0 2px, transparent 2px 7px), linear-gradient(180deg, #efe3c2, #c9ab6e); box-shadow: 0 4px 8px rgba(0,0,0,.6), inset 0 0 0 2px #8a6d2f; }
+.prop-cauldron { position: relative; width: 100px; height: 76px; }
+.prop-cauldron::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 70px;
+  border-radius: 0 0 60px 60px/0 0 70px 70px; border: 2px solid #b9a06a;
+  background: radial-gradient(ellipse at 50% 0%, rgba(190,220,255,.85), rgba(120,140,200,.55) 45%, rgba(40,40,80,.9)),
+    linear-gradient(180deg, #8a7f96, #3a3340);
+  box-shadow: 0 6px 14px rgba(0,0,0,.7), 0 0 26px rgba(140,170,255,.35); }
+.prop-cauldron::after { content: ""; position: absolute; left: 8px; right: 8px; top: 14px;
+  height: 22px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,190,90,.95), rgba(255,110,40,.7) 55%, rgba(255,80,20,.15));
+  box-shadow: 0 0 18px 6px rgba(255,140,60,.55); animation: brew 2.2s ease-in-out infinite alternate; }
+@keyframes brew { from { transform: scaleX(1); } to { transform: scaleX(1.06); } }
+.prop-cauldron i { position: absolute; bottom: 26px; width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle, #ffe9a8, #ff8c42); box-shadow: 0 0 10px rgba(255,150,60,.9);
+  animation: bubble 2.4s ease-in infinite; }
+.prop-cauldron i:nth-child(1) { left: 26px; }
+.prop-cauldron i:nth-child(2) { left: 54px; animation-delay: .8s; }
+.prop-cauldron i:nth-child(3) { left: 82px; animation-delay: 1.6s; }
+@keyframes bubble { 0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+.prop-grimoire { position: relative; width: 84px; height: 108px; border-radius: 6px;
+  background: linear-gradient(135deg, #6b2d1a, #3a150c 60%, #2a0e06);
+  border: 3px solid #8a6d2f; outline: 2px solid #e8b64c; outline-offset: -8px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.7); }
+.prop-grimoire::before { content: "ᚠ"; position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center; font-size: 44px; color: #e8b64c;
+  text-shadow: 0 0 14px rgba(232,182,76,.8); }
+.prop-grimoire::after { content: ""; position: absolute; left: 8px; top: 0; bottom: 0;
+  width: 3px; background: rgba(0,0,0,.45); }
+
+/* Tombol berornamen: bingkai ganda emas + warna khas tiap aksi (konsep 01). */
+.actions button { border: 3px double #e8b64c; border-radius: 6px;
+  box-shadow: 0 0 0 1px #6b5322, inset 0 1px 0 rgba(245,201,94,.4), 0 3px 8px rgba(0,0,0,.5); }
+#btn-forge { background: linear-gradient(180deg, #8a2f16, #5e1f0e 55%, #3a1206); color: #ffe9a8; }
+#btn-shuffle { background: linear-gradient(180deg, #1f4a6b, #14324a 55%, #0a1c2c); }
+#btn-grimoire { background: linear-gradient(180deg, #0f5e54, #0a4038 55%, #062620); }
+
+/* V2: partikel ember/asap lebih besar dan lebih terlihat di foto statis. */
+.fx-ember { width: 9px; height: 9px; }
+.fx-spark { width: 5px; height: 5px; }
+.fx-smoke { width: 30px; height: 30px; }
+.fx-fw { width: 14px; height: 14px; box-shadow: 0 0 12px 3px rgba(245,201,94,.8); }
+
+/* ---- LANGKAH 02: relic sanctuary (konsep 02) ---- */
+/* V3: pita gelap kosong diisi backdrop perpustakaan alkemis (rak buku + lilin). */
+#screen-relic { min-height: calc(100vh - 40px); justify-content: space-between;
+  padding: 0 0 10px; position: relative; }
+#screen-victory::before, #screen-gameover::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(320px 190px at 10% 16%, rgba(255,180,80,.30), transparent 70%),
+    radial-gradient(320px 190px at 90% 22%, rgba(255,140,60,.22), transparent 70%),
+    radial-gradient(200px 130px at 8% 88%, rgba(125,211,232,.12), transparent 70%),
+    radial-gradient(200px 130px at 92% 86%, rgba(255,120,80,.14), transparent 70%),
+    linear-gradient(180deg, rgba(255,190,100,.12) 0 118px, transparent 118px 600px, rgba(255,190,100,.10) 600px 720px),
+    linear-gradient(180deg, rgba(0,0,0,.55), transparent 18%, transparent 82%, rgba(0,0,0,.55)),
+    linear-gradient(180deg, transparent 0 114px, rgba(0,0,0,.85) 114px 124px, transparent 124px),
+    linear-gradient(0deg, transparent 0 100px, rgba(0,0,0,.85) 100px 110px, transparent 110px),
+    repeating-linear-gradient(90deg, #4a2412 0 10px, #233d26 10px 22px, #1d3248 22px 32px, #54400f 32px 44px, #33233d 44px 54px, #5f2312 54px 66px, #1e3527 66px 76px),
+    repeating-linear-gradient(90deg, #33233d 0 11px, #5f2312 11px 22px, #1d3248 22px 34px, #4a2412 34px 44px, #233d26 44px 56px, #54400f 56px 68px),
+    linear-gradient(180deg, #2b1a0e, #1c120a 60%, #241608);
+  background-size: auto, auto, auto, auto, auto, auto, auto, auto, 100% 118px, 100% 104px, auto;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 100%, 0 0;
+  background-repeat: no-repeat; }
+#screen-relic > * { position: relative; z-index: 1; }
+#screen-relic > .sanctuary-side { position: absolute; }
+.sanctuary-title { display: inline-block; align-self: center; margin: 4px auto 0;
+  padding: 8px 34px; font-size: 30px; letter-spacing: 3px; color: #f5c95e;
+  background: linear-gradient(180deg, #3a2c14, #241a0e);
+  border: 3px double #e8b64c; outline: 1px solid #6b5322; border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.6), inset 0 0 18px rgba(0,0,0,.5); }
+.choose-bar { font-size: 34px; font-weight: 800; letter-spacing: 6px; text-align: center;
+  color: #f5c95e; margin: 6px 0 2px;
+  text-shadow: 0 2px 0 #6b4a12, 0 0 22px rgba(255,140,66,.5); }
+.relic-card { max-width: 320px; }
+.relic-art { height: 180px; }
+#relic-cards { margin: 14px auto; }
+/* Lilin + botol di rak bawah, mengapit kartu (reuse prop meja langkah 01). */
+.sanctuary-side { position: absolute; bottom: 118px; display: flex;
+  align-items: flex-end; gap: 10px; z-index: 1; }
+.sanctuary-side.left { left: 18px; }
+.sanctuary-side.right { right: 18px; }
+
+/* ---- LANGKAH 03: boss golem rebuild + beam (konsep 03) ---- */
+/* V5: beam jauh lebih tebal, menembus dari buku ke dada golem, DI ATAS HP bar. */
+#boss-hp-wrap { z-index: 5; }
+#spell-beam { left: calc(50% - 42px); bottom: -160px; width: 84px; height: 260px; z-index: 9;
+  background:
+    linear-gradient(90deg, rgba(125,211,232,0), rgba(125,211,232,.85) 30%, rgba(255,255,255,.95) 50%, rgba(125,211,232,.85) 70%, rgba(125,211,232,0)),
+    linear-gradient(180deg, rgba(245,201,94,0), #f5c95e 30%, #7dd3e8 70%, rgba(125,211,232,0));
+  background-blend-mode: screen;
+  filter: blur(1.5px); box-shadow: 0 0 34px 12px rgba(125,211,232,.45); }
+#dmg-float { font-size: 44px; top: 100px; left: 24px; right: auto; transform: none; }
+#screen-play.boss-fight #dmg-float { color: #ffe9a8; text-shadow: 0 0 18px rgba(255,140,60,.95), 0 2px 0 #000, 0 0 34px rgba(245,201,94,.8); }
+#dmg-float.show { animation: dmgFloatL 1.3s ease-out forwards; }
+@keyframes dmgFloatL { 0% { opacity: 0; transform: translateY(14px) scale(.8); }
+  15% { opacity: 1; transform: translateY(0) scale(1.08); }
+  100% { opacity: 0; transform: translateY(-46px) scale(1); } }
+/* Mode boss: padatkan meja + rak supaya frame 720px tetap muat tanpa scroll. */
+#screen-play.boss-fight .book-stage { min-height: 0; padding: 6px 10px; }
+#screen-play.boss-fight .book-stage .rune-ring { width: 200px; height: 200px; }
+#screen-play.boss-fight #rack { margin-bottom: 8px; padding: 6px; }
+#screen-play.boss-fight .table-props { display: none; }
+
+/* ---- TAHAP 3.3d: layar BOSS prosedural (11-bossBaker.js) ----
+   Golem 100% prosedural (tanpa sprite PNG); judul + HP bar di ATAS
+   kepala golem; sinar mantra diagonal dari buku ke dada; rak transparan
+   supaya saluran lava chamber terlihat di kiri-kanan. */
+#screen-play.boss-fight #word-book { min-height: 96px; }
+#boss-relics { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #f5c95e; margin: 4px 0 0; text-shadow: 0 1px 2px #000; }
+#screen-play.boss-fight #spell-beam { left: calc(50% - 300px); bottom: -109px; width: 360px; height: 300px; background-size: contain; background-repeat: no-repeat; filter: none; }
+#screen-play.boss-fight .book-stage { background: none; border-color: transparent; box-shadow: none; }
+#screen-play.boss-fight #rack { background: none; box-shadow: none; }
+.tile.is-locked::before { content: "🔒"; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 18px; z-index: 2; filter: drop-shadow(0 2px 2px #000); }
+.tile.is-locked::after { content: ""; position: absolute; inset: -3px; border: 2px dashed #b9bec6; border-radius: 6px; opacity: .85; pointer-events: none; }
+.tile.is-burning::before { content: "🔥"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 17px; z-index: 2; filter: drop-shadow(0 0 6px rgba(255,140,60,.9)); }
+/* Judul boss di ATAS kepala golem: pil gelap + teks emas. */
+.boss-title { background: rgba(10, 6, 4, .55); border-radius: 6px; text-align: center;
+  padding: 2px 14px; font-size: 19px; font-weight: 800; letter-spacing: 3px; color: #f5c95e; text-shadow: 0 1px 3px #000, 0 0 10px rgba(0,0,0,.9); }
+
+/* ---- LANGKAH 04: victory ledger (konsep 04) ---- */
+/* Lencana daun salam Rank S: SVG prosedural (daun dihitung dari busur), ganti lingkaran bintang. */
+#ledger-rank { width: 110px; height: 110px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff2b0'/%3E%3Cstop offset='.55' stop-color='%23e8b64c'/%3E%3Cstop offset='1' stop-color='%238a6d1f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M 64.4 150.8 A 62 62 0 0 0 64.4 49.2' fill='none' stroke='%238a6d1f' stroke-width='3'/%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(64.4 49.2) rotate(305.0)'/%3E%3Cg fill='url(%23g)' stroke='%236b5322' stroke-width='1.2'%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(64.4 150.8) rotate(195.0)'/%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(45.0 128.6) rotate(222.5)'/%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(38.0 100.0) rotate(250.0)'/%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(45.0 71.4) rotate(277.5)'/%3E%3Cpath d='M 135.6 49.2 A 62 62 0 0 1 135.6 150.8' fill='none' stroke='%238a6d1f' stroke-width='3'/%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(135.6 49.2) rotate(55.0)'/%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(155.0 71.4) rotate(82.5)'/%3E%3Cpath d='M0,-18 C9,-9 9,9 0,18 C-9,9 -9,-9 0,-18 Z' transform='translate(162.0 100.0) rotate(110.0)'/%3E%3Ccircle cx='88' cy='176' r='4'/%3E%3Ccircle cx='100' cy='182' r='4'/%3E%3Ccircle cx='112' cy='176' r='4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat; border: none; outline: none; box-shadow: none; background-color: transparent; }
+#ledger-rank::before, #ledger-rank::after { content: none; }
+/* Bilah rekap kayu gelap seperti konsep 04 (ganti grid dl polos). */
+#end-panel dl { display: flex; flex-direction: column; gap: 8px; align-items: stretch; margin: 0 0 12px; }
+.ledger-row { display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(180deg, #3a2c14, #241a0e);
+  border: 2px solid #8a6d2f; border-radius: 8px; padding: 6px 16px;
+  box-shadow: inset 0 1px 0 rgba(245,201,94,.25), 0 2px 6px rgba(0,0,0,.4); }
+.ledger-row dt { color: #f5c95e; }
+.ledger-row dd { color: #fff3cf; }
+#ledger-score { font-size: 40px !important; color: #f5c95e !important;
+  text-shadow: 0 0 14px rgba(245,201,94,.6); }
+.ledger-motto { text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 3px;
+  color: #6b4a12; margin: 2px 0 14px; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+.ledger-plaque { display: inline-block; align-self: center; margin: 4px auto 0;
+  padding: 6px 30px; font-size: 24px; font-weight: 800; letter-spacing: 3px; color: #f5c95e;
+  background: linear-gradient(180deg, #3a2c14, #241a0e);
+  border: 3px double #e8b64c; outline: 1px solid #6b5322; border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.6), inset 0 0 18px rgba(0,0,0,.5); }
+/* V3 victory/gameover: backdrop perpustakaan menutupi SELURUH viewport (fixed),
+   muncul hanya saat layarnya tampil (section hidden -> backdrop ikut hilang). */
+#screen-victory, #screen-gameover { padding-top: 10px; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center; }
+#screen-victory > *, #screen-gameover > * { position: relative; z-index: 1; }
+#end-panel { margin: 12px auto; padding: 16px 26px; }
+/* Baris Rank: lencana + label terpusat seperti konsep 04. */
+.ledger-row:last-child { justify-content: center; gap: 18px; }
+
+/* ---- TAHAP 3.3b: sanctuary prosedural (konsep 02, tanpa sprite) ---- */
+/* Backdrop perpustakaan hasil bake 9-sanctuaryBaker.js (inline style dari
+   renderer); tanpa ::before strip lagi di layar ini. Segmen GOLD konsep
+   TIDAK ada: game tidak punya ekonomi gold, angka tidak di-invent. */
+#screen-relic { background-size: cover; background-position: center; background-color: #1a120a; }
+/* Bilah atas gelap bertepi emas: chapter yang baru dilewati (kiri, NYATA)
+   + skor (tengah, NYATA). */
+.sanctuary-topbar { display: flex; align-items: center; width: 100%; padding: 8px 26px; background: linear-gradient(180deg, #241a0e, #17100a); border-bottom: 2px solid #8a6d2f; box-shadow: 0 2px 10px rgba(0,0,0,.6); font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #f5c95e; text-transform: uppercase; text-shadow: 0 2px 0 #000; }
+.sanctuary-topbar #relic-chapter { flex: 1; text-align: left; }
+.sanctuary-topbar #relic-score { flex: 1; text-align: center; color: #fff3cf; }
+.sanctuary-topbar .topbar-orn { flex: 1; text-align: right; color: #e8b64c;
+  text-shadow: 0 0 10px rgba(245,201,94,.8); }
+/* Plaket judul: ornamen kuningan sudut (berlian emas kiri-kanan). */
+.sanctuary-title { position: relative; }
+.sanctuary-title::before, .sanctuary-title::after { content: ""; position: absolute;
+  top: 50%; width: 12px; height: 12px;
+  background: linear-gradient(135deg, #ffe08a, #c9962e);
+  transform: translateY(-50%) rotate(45deg);
+  box-shadow: 0 0 8px rgba(245,201,94,.8); }
+.sanctuary-title::before { left: -9px; }
+.sanctuary-title::after { right: -9px; }
+#screen-relic .relic-sub { text-shadow: 0 1px 3px #000, 0 0 12px rgba(0,0,0,.8); }
+/* Kartu kuningan-perkamen hasil bake (260x380): nama + deskripsi DOM di
+   atas pita gelap (y 204-236) dan kotak perkamen (y 254-360) yang di-bake. */
+#relic-cards { gap: 22px; margin: 10px auto 6px; }
+.relic-card.sanctuary-card { position: relative; flex: 0 0 260px; width: 260px;
+  height: 380px; max-width: 260px; padding: 0; overflow: hidden;
+  background-color: #d9c48f; background-size: cover; background-position: center;
+  background-repeat: no-repeat; border: none; outline: none; border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.65);
+  transition: transform .18s ease, box-shadow .18s ease; }
+.relic-card.sanctuary-card:hover, .relic-card.sanctuary-card:focus-visible,
+.relic-card.sanctuary-card.is-highlighted { transform: scale(1.05); z-index: 2;
+  box-shadow: 0 0 0 2px #f5c95e, 0 0 34px 8px rgba(245,201,94,.55), 0 10px 26px rgba(0,0,0,.7); }
+.relic-card.sanctuary-card .relic-name { position: absolute; top: 204px; left: 16px;
+  right: 16px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.relic-card.sanctuary-card .relic-name strong { color: #f5c95e; font-size: 19px;
+  letter-spacing: 2px; text-transform: uppercase; padding: 0;
+  text-shadow: 0 2px 0 #000, 0 0 12px rgba(245,201,94,.5); }
+.relic-card.sanctuary-card .relic-desc { position: absolute; top: 254px; left: 26px;
+  right: 26px; bottom: 12px; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 15px; line-height: 1.35; color: #3a2a14;
+  font-weight: 600; padding: 0; }
+.relic-spark { position: absolute; width: 14px; height: 14px; pointer-events: none;
+  background: radial-gradient(circle, #fff6c9 0%, #f5c95e 45%, transparent 70%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0; }
+.relic-card.sanctuary-card:hover .relic-spark,
+.relic-card.sanctuary-card.is-highlighted .relic-spark { opacity: 1;
+  animation: twinkle 1.2s ease-in-out infinite alternate; }
+.relic-spark.a { top: 8px; right: 14px; }
+.relic-spark.b { bottom: 118px; left: 6px; animation-delay: .5s; }
+@keyframes twinkle { from { transform: scale(.7) rotate(0deg); opacity: .5; }
+  to { transform: scale(1.15) rotate(25deg); opacity: 1; } }
+/* Footer: teks emas di atas bar kayu penuh lebar. */
+.choose-bar { background: linear-gradient(180deg, #5e3f1f, #3a2412 55%, #241608);
+  border-top: 3px solid #8a6d2f; border-bottom: 2px solid #6b5322;
+  padding: 12px 0 14px; margin: 8px 0 -10px;
+  box-shadow: 0 -4px 14px rgba(0,0,0,.5), inset 0 1px 0 rgba(245,201,94,.25); }
+
+/* ---- TAHAP 3.3c: main gameplay prosedural (konsep 01) ---- */
+/* Meja + HUD + buku + rak di-bake 10-gameplayBaker.js (inline style dari
+   renderer); aturan di sini hanya menata DOM di atas bake-an itu.
+   Props CSS lama (lilin/botol/kuali DOM) disembunyikan — sudah di-bake
+   ke latar meja, supaya tidak ganda. Seed pill disembunyikan di play
+   (seed tetap tampil di layar judul); Target dipertahankan sebagai pil
+   kecil — info progres chapter yang tidak ada di konsep tapi dibutuhkan. */
+#app { padding: 10px 20px 8px; }
+#screen-play { gap: 4px; background-color: #1c120a; }
+#screen-play .book-stage { background: none; border: none; box-shadow: none;
+  padding: 8px 10px 10px; margin-bottom: 0; min-height: 485px; }
+#screen-play .table-props { display: none; }
+#screen-play .book-stage .rune-ring { width: 340px; height: 340px; }
+/* Buku grimoire terbuka 580x330 (bake) — ubin kata 68x74 di atasnya. */
+#word-book { width: 580px; max-width: 580px; min-height: 330px;
+  background-size: cover; background-position: center; }
+#word-book .tile { width: 68px; min-height: 74px; }
+/* Rak 8 ubin 64x70 di atas rel kuningan (bake); tombol aksi di bawah. */
+#rack { background-size: 100% 100%; padding: 8px; margin-bottom: 0; }
+#rack .tile { width: 64px; min-height: 70px; }
+/* Huruf serif timbul + angka poin kecil di sudut kanan bawah ubin. */
+.tile { position: relative; }
+.tile-letter { font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 10px rgba(0,0,0,.35); }
+.tile-sub { position: absolute; right: 5px; bottom: 3px; font-size: 11px; }
+/* HUD: satu bilah logam berbingkai emas (bake) + pil segmen di atasnya.
+   #hud-logo = spacer transparan 300px di tengah — logo LEXICON FORGE
+   berapi di-bake di baliknya, tetap di tengah berkat margin auto. */
+#hud { position: relative; padding: 4px 8px; gap: 6px; flex-wrap: nowrap; justify-content: flex-start;
+  margin-bottom: 0; background: transparent; border: none; outline: none; box-shadow: none; }
+/* Logo tengah DOM (teks hidup, selalu di atas bilah bake): gradien emas +
+   huruf O berapi (oranye menyala + lidah api CSS di atasnya). */
+#hud #hud-logo { margin-left: auto; margin-right: auto; padding: 0 6px; white-space: nowrap;
+  background: transparent; border: none; box-shadow: none;
+  font: 900 27px Georgia, serif; letter-spacing: 3px;
+  background: linear-gradient(180deg, #fff2b0, #f5c95e 55%, #c9962e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 2px 0 rgba(0,0,0,.55); }
+#hud #hud-logo .hud-o { color: #ff8c42; -webkit-text-fill-color: #ff8c42;
+  text-shadow: 0 0 14px rgba(255,140,60,.9); position: relative; }
+#hud #hud-logo .hud-o::before { content: ""; position: absolute; left: 50%; top: -13px;
+  width: 13px; height: 17px; transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 70%, #fff6c9, #ffb300 55%, #ff6a00 80%, transparent);
+  border-radius: 50% 50% 50% 50%/60% 60% 40% 40%; }
+#hud #hud-seed { display: none; }
+#hud #hud-target { font-size: 14px; padding: 4px 8px; }
+#hud #hud-chapter, #hud #hud-score { font-size: 19px; }
+/* Seimbangkan grup kiri-kanan agar logo tepat di tengah bilah: Target
+   (pil kecil, info progres) pindah ke kiri logo; COMBO + THEME di kanan. */
+#hud #hud-chapter { order: 1; } #hud #hud-score { order: 2; } #hud #hud-target { order: 3; }
+#hud #hud-logo { order: 4; } #hud #hud-combo { order: 5; } #hud #hud-theme { order: 6; }
+/* Tombol aksi berornamen berujung permata (berlian emas di tiap ujung). */
+.actions { gap: 16px; margin-bottom: 0; }
+.actions button { position: relative; padding: 11px 30px; }
+.actions button::before, .actions button::after { content: ""; position: absolute;
+  top: 50%; width: 11px; height: 11px; transform: translateY(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #ffe08a, #c9962e);
+  box-shadow: 0 0 8px rgba(245,201,94,.8); }
+.actions button::before { left: 5px; }
+.actions button::after { right: 5px; }
+#toast { min-height: 24px; margin: 2px 0 0; }
+
+/* ---- TAHAP 3.3e: Victory Ledger prosedural (konsep 04, 8-victoryBaker.js) ----
+   Bengkel + rune + kembang api di #screen-victory; frame 620x560 di #end-panel
+   (hanya fase victory — gameover kembali ke perkamen CSS). Angka tetap DOM. */
+#screen-victory::before { display: none; }
+#screen-victory { padding: 2px 0 0; justify-content: flex-start; background: transparent; }
+#screen-victory h2 { font: 900 44px Georgia, 'Times New Roman', serif; letter-spacing: 6px; margin: 2px 0 0; background: linear-gradient(180deg, #fff2b0, #f5c95e 55%, #c9962e); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 3px 0 rgba(0,0,0,.55), 0 0 26px rgba(255,140,66,.5); }
+#screen-victory > p { margin: 2px 0 4px; font-size: 15px; color: #e8d9b0; text-shadow: 0 1px 3px #000; }
+.ledger-plaque { position: relative; z-index: 2; margin: 2px auto -14px; padding: 4px 26px; font-size: 19px; }
+#end-panel { width: 620px; max-width: 620px; height: 560px; margin: 0 auto; padding: 40px 48px 16px; background-size: 100% 100%; background-position: center; border: none; outline: none; border-radius: 0; box-shadow: 0 14px 34px rgba(0,0,0,.7); }
+.ledger-badge { display: flex; flex-direction: column; align-items: center; }
+.ledger-rank-label { font: 800 15px Georgia, serif; letter-spacing: 5px; color: #6b4a12; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+#ledger-rank { width: 116px; height: 116px; font-size: 56px !important; color: #d49b35; text-shadow: 0 2px 0 #7c4d12, 0 0 16px rgba(255,210,130,.9); background-size: contain; background-position: center; background-repeat: no-repeat; }
+.ledger-motto { width: fit-content; margin: 4px auto 8px; padding: 3px 22px; background: linear-gradient(180deg, #5e3f1f, #3a2412); color: #f5c95e; border: 2px solid #e8b64c; border-radius: 6px; box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(245,201,94,.4); text-shadow: 0 2px 0 #000; }
+.ledger-score-line { text-align: center; font: 800 26px Georgia, serif; letter-spacing: 2px; color: #6b4a12; margin: 4px 0 10px; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+#ledger-score { font-size: 34px !important; color: #8a5a10 !important; text-shadow: 0 2px 0 rgba(255,242,176,.7), 0 0 16px rgba(245,201,94,.7); }
+.ledger-row { position: relative; padding: 8px 28px; }
+.ledger-row::before, .ledger-row::after { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; background: linear-gradient(135deg, #ffe08a, #c9962e); transform: translateY(-50%) rotate(45deg); box-shadow: 0 0 8px rgba(245,201,94,.8); }
+.ledger-row::before { left: 8px; } .ledger-row::after { right: 8px; }
+#end-panel .center { display: flex; gap: 18px; justify-content: center; margin-top: 4px; }
+#end-panel .center button { position: relative; font-size: 18px; padding: 11px 32px; background: linear-gradient(180deg, #6b3a1c, #3a1f0e 55%, #241608); color: #ffe9a8; border: 3px double #e8b64c; border-radius: 8px; box-shadow: 0 0 0 1px #6b5322, 0 3px 8px rgba(0,0,0,.5); }
+#end-panel .center button:hover { border-color: #f5c95e; box-shadow: 0 0 0 1px #6b5322, 0 0 18px rgba(245,201,94,.55), 0 3px 8px rgba(0,0,0,.5); }
+#end-panel .center button::before, #end-panel .center button::after { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; transform: translateY(-50%) rotate(45deg); background: linear-gradient(135deg, #ffe08a, #c9962e); box-shadow: 0 0 8px rgba(245,201,94,.8); }
+#end-panel .center button::before { left: 6px; } #end-panel .center button::after { right: 6px; }

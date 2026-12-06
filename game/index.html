@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexicon Forge — Build a Word Game</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style-polish.css">
+<link rel="stylesheet" href="./style-sanctuary.css">
+</head>
+<body>
+<main id="app" data-tex="bg-workshop">
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <!-- TITLE -->
+  <section id="screen-title">
+    <div class="title-rune" data-tex="bg-grimoire" aria-hidden="true">ᚠ</div>
+    <h1>LEXICON FORGE</h1>
+    <p id="twist-line">Every letter you forge burns &mdash; the rack never forgives a wasted word.</p>
+    <ol class="howto">
+      <li>Tap rack tiles to build a word of 3&ndash;8 letters, then FORGE it.</li>
+      <li>Valid words score; themed words score +50%. Invalid words cost nothing.</li>
+      <li>Clear each chapter target to choose a relic. Chapter 5: defeat the Obsidian Golem.</li>
+      <li>Burning tiles fade in 2 turns &mdash; use them or lose them. Locked tiles open when a neighbour is used.</li>
+    </ol>
+    <div class="title-actions">
+      <button type="button" id="btn-standard" class="primary" data-action="standard">Standard Game</button>
+      <button type="button" id="btn-daily" data-action="daily">Daily Seed</button>
+    </div>
+    <p id="daily-seed-label" class="muted center">Daily seed: -</p>
+    <p id="seed-label" class="muted center">Seed: -</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" hidden>
+    <div id="hud">
+      <span id="hud-chapter">Chapter 1/5</span>
+      <span id="hud-score">Score 0</span>
+      <span id="hud-logo" aria-hidden="true">LEXIC<span class="hud-o">O</span>N FORGE</span>
+      <span id="hud-combo">Combo x1</span>
+      <span id="hud-theme">THEME: -</span>
+      <span id="hud-target">Target: 0 / 1000</span>
+      <span id="hud-seed">Seed #0</span>
+    </div>
+    <div id="boss-hp-wrap" hidden>
+      <div class="boss-title">CHAPTER 5/5 BOSS: OBSIDIAN GOLEM</div>
+      <p id="boss-hp-text">450 / 450 HP</p>
+      <div class="boss-bar"><div id="boss-hp-fill"></div></div>
+      <div id="boss-art" data-tex="boss-golem"></div>
+      <div id="boss-relics" aria-label="Active relics">RELICS: —</div>
+      <div id="dmg-float" aria-hidden="true"></div>
+      <div id="spell-beam" aria-hidden="true"></div>
+    </div>
+    <div class="book-stage">
+      <div class="table-props left" aria-hidden="true">
+        <span class="prop-candle tall"><i></i></span>
+        <span class="prop-candle"><i></i></span>
+        <span class="prop-bottle red"></span>
+        <span class="prop-bottle green"></span>
+        <span class="prop-scroll"></span>
+      </div>
+      <div class="table-props right" aria-hidden="true">
+        <span class="prop-cauldron"><i></i><i></i><i></i></span>
+        <span class="prop-grimoire"></span>
+      </div>
+      <div class="rune-ring" aria-hidden="true"></div>
+      <div id="word-book" data-tex="bg-grimoire-open" aria-label="Word book"></div>
+    </div>
+    <div id="rack" aria-label="Letter rack"></div>
+    <div class="actions">
+      <button type="button" id="btn-forge" class="primary" data-action="forge">FORGE WORD</button>
+      <button type="button" id="btn-shuffle" data-action="shuffle">SHUFFLE</button>
+      <button type="button" id="btn-grimoire" data-action="grimoire">GRIMOIRE</button>
+      <button type="button" id="btn-mute" data-action="mute">MUTE</button>
+    </div>
+    <p id="toast" role="status" hidden></p>
+  </section>
+
+  <!-- RELIC CHOICE -->
+  <section id="screen-relic" hidden>
+    <div class="sanctuary-topbar"><span id="relic-chapter">Chapter 1/5 CLEARED</span><span id="relic-score">Score 0</span><span class="topbar-orn" aria-hidden="true">✦</span></div>
+    <h2 class="sanctuary-title">Relic &amp; Tome Sanctuary</h2>
+    <p class="center muted relic-sub">Chapter clear! Pick one relic to carry into the next chapter.</p>
+    <div id="relic-cards"></div>
+    <div class="sanctuary-side left" aria-hidden="true"><span class="prop-candle tall"></span><span class="prop-bottle red"></span></div>
+    <div class="sanctuary-side right" aria-hidden="true"><span class="prop-bottle green"></span><span class="prop-candle"></span></div>
+    <p class="choose-bar">Choose a Relic</p>
+  </section>
+
+  <!-- VICTORY -->
+  <section id="screen-victory" hidden>
+    <h2>LEXICON FORGE</h2>
+    <p class="center">The Obsidian Golem shatters. The forge is yours.</p>
+    <div class="ledger-plaque">Victory Ledger</div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-gameover" hidden>
+    <h2>GAME OVER</h2>
+    <p class="center">The forge cools. Your words remain in the ledger below.</p>
+  </section>
+
+  <!-- LEDGER AKHIR RONDE: satu blok, dipakai victory + gameover
+       (renderer tampilkan bersama layar akhir; id tetap unik). -->
+  <section id="end-panel" hidden>
+    <div class="ledger-badge"><span class="ledger-rank-label">RANK</span><span id="ledger-rank">B</span></div>
+    <p id="ledger-motto" class="ledger-motto">FORGE MASTERED!</p>
+    <p class="ledger-score-line">FINAL SCORE: <span id="ledger-score">0</span></p>
+    <dl>
+      <div class="ledger-row"><dt>LONGEST WORD ᚠ</dt><dd id="ledger-longest">-</dd></div>
+      <div class="ledger-row"><dt>BEST COMBO</dt><dd id="ledger-combo">x1</dd></div>
+      <div class="ledger-row"><dt>CHAPTERS CLEARED</dt><dd id="ledger-chapters">0 / 5</dd></div>
+    </dl>
+    <div class="center">
+      <button type="button" id="btn-daily-again" data-action="daily">DAILY SEED</button>
+      <button type="button" id="btn-play-again" class="primary" data-action="play-again">PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <!-- GRIMOIRE MODAL -->
+  <div id="grimoire-modal" hidden>
+    <div class="grimoire-box">
+      <h2>Grimoire</h2>
+      <h3>Themes (+50%)</h3>
+      <ul id="grimoire-themes"></ul>
+      <h3>Materials</h3>
+      <ul id="grimoire-materials"></ul>
+      <h3>Your Relics</h3>
+      <ul id="grimoire-relics"></ul>
+      <div class="center">
+        <button type="button" id="btn-grimoire-close" data-action="grimoire-close">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Classic scripts, in load order: dictionary, relics/bosses, engine,
+     asset baker (Builder A, Tahap 3), renderer, audio+input, wiring. -->
+<script src="./src/1-dictionary.js"></script>
+<script src="./src/2-relicsAndBosses.js"></script>
+<script src="./src/3-wordEngine.js"></script>
+<script src="./src/4-assetBaker.js"></script>
+<script src="./src/8-sanctuaryArt.js"></script>
+<script src="./src/9-sanctuaryBaker.js"></script>
+<script src="./src/10-gameplayBaker.js"></script>
+<script src="./src/11-bossBaker.js"></script>
+<script src="./src/8-victoryBaker.js"></script>
+<script src="./src/5-sceneRenderer.js"></script>
+<script src="./src/6-audioAndInput.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>

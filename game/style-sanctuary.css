@@ -1,0 +1,18 @@
+/* LEXICON FORGE — style-sanctuary.css (Tahap 3.4, revisi R3 layar relic).
+   Bahasa visual file user "Relic & Tome Sanctuary": selected scale 1.08 +
+   aura emas + pulse, kartu lain dim, hover 1.04, sparkle ✦, glow per relic
+   via --glow (di-set renderer dari LF.RELIC_GLOW). Font serif offline
+   (tanpa Google Fonts): judul Noto Serif Display, tubuh Noto Serif. */
+.sanctuary-title, .choose-bar { font-family: 'Noto Serif Display','Noto Serif',Georgia,serif; }
+.sanctuary-title { font-weight: 900; }
+.relic-card.sanctuary-card .relic-name strong, .relic-card.sanctuary-card .relic-desc { font-family: 'Noto Serif',Georgia,serif; }
+.relic-card.sanctuary-card:hover, .relic-card.sanctuary-card:focus-visible { transform: translateY(-10px) scale(1.04); }
+.relic-card.sanctuary-card.is-highlighted { transform: translateY(-14px) scale(1.08); z-index: 5;
+  box-shadow: 0 0 0 2px #ffe9a8, 0 0 34px 10px var(--glow,#f5c95e), 0 0 60px 18px rgba(255,210,90,.35), 0 12px 30px rgba(0,0,0,.7);
+  animation: sancPulse 1.6s ease-in-out infinite; }
+@keyframes sancPulse { 50% { box-shadow: 0 0 0 3px #fff6c9, 0 0 44px 14px var(--glow,#f5c95e), 0 0 70px 22px rgba(255,210,90,.45), 0 12px 30px rgba(0,0,0,.7); } }
+#relic-cards:has(.relic-card.is-highlighted) .relic-card:not(.is-highlighted) { filter: brightness(.55) saturate(.7); transform: scale(.96); }
+.relic-card.sanctuary-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 236px; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--glow,#ff9a2e) 0%, transparent 62%); opacity: .20; mix-blend-mode: screen; }
+.relic-card.sanctuary-card .relic-spark { background: none; clip-path: none; width: 20px; height: 20px; }
+.relic-card.sanctuary-card .relic-spark::before { content: "✦"; color: #ffe9a0; font-size: 18px; font-style: normal; text-shadow: 0 0 8px #ffd35a; }
